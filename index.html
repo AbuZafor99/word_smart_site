@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6feb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Word Smart 15D" />
+  <title>Word Smart — 15-Day Mastery (English & বাংলা)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+<body>
+  <div class="sticky-chrome" id="sticky-chrome">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand" id="brand-home" title="Return to current day">
+          <span class="brand-badge">WS</span>
+          <div class="brand-text">
+            <span class="brand-title">Word Smart</span>
+            <span class="brand-sub">15-Day Plan · 4 hrs/day · বাংলা সহ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-pill" title="Mastered words across all 15 days">
+          <span class="stat-label">Mastered</span>
+          <strong id="overall-mastered">0 / 0</strong>
+          <div class="mini-bar"><div class="mini-bar-fill" id="overall-mastered-bar"></div></div>
+        </div>
+        <div class="stat-pill" title="Completed study hours (4 hours per day × 15 days = 60 hours)">
+          <span class="stat-label">Study Hours</span>
+          <strong id="overall-hours">0 / 60 hrs</strong>
+          <div class="mini-bar"><div class="mini-bar-fill accent-2" id="overall-hours-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="global-search"
+            type="search"
+            placeholder="Search word, meaning, or বাংলা... (/)"
+            autocomplete="off"
+          />
+          <button id="clear-search" class="icon-btn hidden" title="Clear search" aria-label="Clear search">✕</button>
+        </div>
+
+        <button id="toggle-bangla" class="btn btn-soft" title="Toggle Bangla meanings for active recall">
+          <span id="toggle-bangla-label">বাংলা: ON</span>
+        </button>
+
+        <button id="open-bookmarks" class="btn btn-soft" title="Review bookmarked / hard words">
+          ★ <span class="hide-sm">Hard Words</span> <span id="bookmark-count" class="count-chip">0</span>
+        </button>
+
+        <button id="install-pwa-btn" class="btn btn-primary hidden" title="Install as mobile/desktop app">
+          📲 <span class="hide-sm">Install App</span>
+        </button>
+
+        <div class="theme-switcher" role="group" aria-label="Reading theme">
+          <button class="theme-btn active" data-theme-choice="paper" title="Warm Paper (Easy on eyes)">Paper</button>
+          <button class="theme-btn" data-theme-choice="light" title="Crisp Light">Light</button>
+          <button class="theme-btn" data-theme-choice="dark" title="Dark Mode">Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-day-strip" id="mobile-day-strip" aria-label="Days 1 to 15"></div>
+  </div>
+
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="15-Day Study Schedule">
+      <div class="sidebar-header">
+        <h2>15-Day Schedule</h2>
+        <span class="sidebar-hint">4 hours/day</span>
+      </div>
+      <div class="day-list" id="day-list"></div>
+      <div class="sidebar-footer">
+        <button id="export-progress" class="btn btn-xs btn-ghost">Export Progress</button>
+        <label class="btn btn-xs btn-ghost import-label">
+          Import
+          <input id="import-progress" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="study-timer-dock" id="study-timer-strip" aria-label="Always-visible study timer"></div>
+      <div id="main-content"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom App Navigation (< 768px) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <button class="mbn-btn" data-mobile-nav="hour-1">
+      <span class="mbn-ico">📖</span>
+      <span>Hour 1</span>
+    </button>
+    <button class="mbn-btn" data-mobile-nav="hour-2">
+      <span class="mbn-ico">📘</span>
+      <span>Hour 2</span>
+    </button>
+    <button class="mbn-btn" data-mobile-nav="hour-3">
+      <span class="mbn-ico">🗂</span>
+      <span>Cards</span>
+    </button>
+    <button class="mbn-btn" data-mobile-nav="hour-4">
+      <span class="mbn-ico">⚡</span>
+      <span>Quiz</span>
+    </button>
+    <button class="mbn-btn" data-mobile-nav="bookmarks">
+      <span class="mbn-ico">★</span>
+      <span>Hard</span>
+    </button>
+  </nav>
+
+  <!-- Quick Quiz Drag-Line Modal -->
+  <div id="quick-quiz-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qq-title">
+    <div class="modal-card qq-modal">
+      <div class="qq-header">
+        <div>
+          <span class="qq-eyebrow">Interactive Drag-Line Quick Quiz</span>
+          <h3 id="qq-title">Quick Quiz #1</h3>
+        </div>
+        <div class="qq-header-controls">
+          <div class="seg-group" role="group" aria-label="Quick Quiz matching language">
+            <button id="qq-mode-en" class="seg-btn active" type="button">Match English</button>
+            <button id="qq-mode-bn" class="seg-btn" type="button">Match বাংলা</button>
+          </div>
+          <button id="qq-close" class="icon-btn close-btn" type="button" aria-label="Close Quick Quiz">✕</button>
+        </div>
+      </div>
+
+      <div class="qq-instructions">
+        <span>Drag a line from any word on the left to its matching definition on the right (or tap left → tap right). Tap any drawn line to remove it.</span>
+        <span id="qq-progress-pill" class="qq-progress-pill">0 / 10 connected</span>
+      </div>
+
+      <div id="qq-result-banner" class="qq-result-banner hidden"></div>
+
+      <div class="qq-board-wrap">
+        <div id="qq-board" class="qq-board">
+          <div id="qq-left-col" class="qq-col qq-left"></div>
+          <div id="qq-right-col" class="qq-col qq-right"></div>
+          <svg id="qq-svg" class="qq-svg" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <div class="qq-footer">
+        <div class="qq-footer-left">
+          <button id="qq-clear" class="btn btn-soft" type="button">Clear Lines</button>
+          <button id="qq-reshuffle" class="btn btn-soft" type="button">↻ Reshuffle / Retry</button>
+        </div>
+        <div class="qq-footer-right">
+          <button id="qq-show-answers" class="btn btn-soft hidden" type="button">Show Correct Answers</button>
+          <button id="qq-bookmark-missed" class="btn btn-soft hidden" type="button">★ Bookmark Missed</button>
+          <button id="qq-master-correct" class="btn btn-soft hidden" type="button">✓ Master Correct</button>
+          <button id="qq-check" class="btn btn-primary" type="button">Check Answers</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=4"></script>
+</body>
+</html>
