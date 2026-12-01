@@ -1,9 +1,9 @@
-const CACHE_NAME = "word-smart-15d-v5";
+const CACHE_NAME = "word-smart-15d-v6";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=5",
-  "./app.js?v=5",
+  "./styles.css?v=6",
+  "./app.js?v=6",
   "./data/bundle.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",

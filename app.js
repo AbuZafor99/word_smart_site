@@ -1608,9 +1608,16 @@ function setupEvents() {
 
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && app.qq.open) {
-      closeQuickQuiz();
-      return;
+    if (e.key === "Escape") {
+      if (app.qq.open) {
+        closeQuickQuiz();
+        return;
+      }
+      const installModal = document.getElementById("install-guide-modal");
+      if (installModal && !installModal.classList.contains("hidden")) {
+        installModal.classList.add("hidden");
+        return;
+      }
     }
     if (document.activeElement?.tagName === "INPUT") return;
     if (e.key === "/") {
@@ -1649,12 +1656,33 @@ function setupEvents() {
 // ---------- PWA Service Worker & Install Prompt ----------
 function setupPwa() {
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
   }
 
   const installBtn = document.getElementById("install-pwa-btn");
+  const installModal = document.getElementById("install-guide-modal");
+  const installClose = document.getElementById("install-guide-close");
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (!isStandalone) {
+    installBtn?.classList.remove("hidden");
+    requestAnimationFrame(syncStickyChromeHeight);
+  }
+
+  const openInstallGuide = () => {
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    document.getElementById("install-guide-ios")?.classList.toggle("is-highlighted", isIos);
+    document.getElementById("install-guide-android")?.classList.toggle("is-highlighted", !isIos);
+    installModal?.classList.remove("hidden");
+  };
+
+  installClose?.addEventListener("click", () => installModal?.classList.add("hidden"));
+  installModal?.addEventListener("click", (e) => {
+    if (e.target === installModal) installModal.classList.add("hidden");
+  });
+
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     app.deferredInstallPrompt = e;
@@ -1662,13 +1690,21 @@ function setupPwa() {
     requestAnimationFrame(syncStickyChromeHeight);
   });
 
-  installBtn?.addEventListener("click", async () => {
-    if (!app.deferredInstallPrompt) return;
-    app.deferredInstallPrompt.prompt();
-    await app.deferredInstallPrompt.userChoice;
+  window.addEventListener("appinstalled", () => {
     app.deferredInstallPrompt = null;
-    installBtn.classList.add("hidden");
+    installBtn?.classList.add("hidden");
+    installModal?.classList.add("hidden");
     requestAnimationFrame(syncStickyChromeHeight);
+  });
+
+  installBtn?.addEventListener("click", async () => {
+    if (app.deferredInstallPrompt) {
+      app.deferredInstallPrompt.prompt();
+      await app.deferredInstallPrompt.userChoice;
+      app.deferredInstallPrompt = null;
+      return;
+    }
+    openInstallGuide();
   });
 }
 

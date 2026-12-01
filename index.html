@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1f6feb" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Word Smart 15D" />
@@ -17,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div class="sticky-chrome" id="sticky-chrome">
@@ -77,6 +78,7 @@
       </div>
     </header>
 
+    <div class="study-timer-strip" id="study-timer-strip" aria-label="Always-visible study timer"></div>
     <div class="mobile-day-strip" id="mobile-day-strip" aria-label="Days 1 to 15"></div>
   </div>
 
@@ -96,10 +98,7 @@
       </div>
     </aside>
 
-    <main class="main-content">
-      <div class="study-timer-dock" id="study-timer-strip" aria-label="Always-visible study timer"></div>
-      <div id="main-content"></div>
-    </main>
+    <main class="main-content" id="main-content"></main>
   </div>
 
   <!-- Mobile Bottom App Navigation (< 768px) -->
@@ -173,8 +172,42 @@
     </div>
   </div>
 
+  <!-- Mobile App Install Guide Modal -->
+  <div id="install-guide-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-guide-title">
+    <div class="modal-card install-guide-modal">
+      <div class="qq-header">
+        <div>
+          <span class="qq-eyebrow">Install App (Offline PWA)</span>
+          <h3 id="install-guide-title">Add Word Smart to Your Home Screen</h3>
+        </div>
+        <button id="install-guide-close" class="icon-btn close-btn" type="button" aria-label="Close install guide">✕</button>
+      </div>
+      <div class="install-guide-body">
+        <div class="install-guide-card" id="install-guide-android">
+          <h4>🤖 Android (Google Chrome)</h4>
+          <ol class="install-guide-steps">
+            <li>Open this site in <strong>Chrome</strong> (not Messenger/Facebook in-app browser).</li>
+            <li>Tap the <strong>⋮ Menu</strong> (top-right corner).</li>
+            <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong> → <strong>Install</strong>.</li>
+          </ol>
+        </div>
+        <div class="install-guide-card" id="install-guide-ios">
+          <h4>🍎 iPhone / iPad (Safari)</h4>
+          <ol class="install-guide-steps">
+            <li>Open this site in <strong>Safari</strong> (iOS Chrome/in-app browsers do not support PWA install).</li>
+            <li>Tap the <strong>Share (⎋)</strong> button at the bottom bar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+          </ol>
+        </div>
+        <p class="install-guide-note">
+          💡 Tip: If you tapped this link inside Facebook, Messenger, or WhatsApp, tap <strong>⋮ / ⋯ → Open in Chrome / Safari</strong> first.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </body>
 </html>

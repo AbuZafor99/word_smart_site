@@ -252,30 +252,16 @@ body {
   right: 4px;
 }
 
-/* Centered Floating Sticky Study Timer Dock */
-.study-timer-dock {
-  position: sticky;
-  top: calc(var(--chrome-height) + 10px);
-  z-index: 35;
+/* Always-Visible Study Timer Strip inside Sticky Top Nav */
+.study-timer-strip {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 16px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+  padding: 7px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
-}
-
-html[data-theme="dark"] .study-timer-dock {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
 .timer-left {
@@ -1750,6 +1736,49 @@ html[data-theme="dark"] .pos-flag.pos-other {
   box-shadow: var(--shadow-md);
 }
 
+/* Mobile PWA Install Guide Modal */
+.install-guide-modal {
+  max-width: 540px;
+}
+
+.install-guide-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.install-guide-card {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.install-guide-card.is-highlighted {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.install-guide-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+}
+
+.install-guide-steps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.install-guide-note {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .app-layout {
@@ -1791,12 +1820,9 @@ html[data-theme="dark"] .pos-flag.pos-other {
     width: 100%;
     min-width: 130px;
   }
-  .study-timer-dock {
-    width: 100%;
-    border-radius: 14px;
-    padding: 8px 10px;
+  .study-timer-strip {
+    padding: 6px 10px;
     gap: 6px;
-    top: calc(var(--chrome-height) + 6px);
   }
   .timer-divider,
   .timer-day-badge {
