@@ -1598,6 +1598,14 @@ function setupEvents() {
     if (app.qq.open) drawQuickQuizLines();
   });
 
+  const stickyEl = document.getElementById("sticky-chrome");
+  if (stickyEl && typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(syncStickyChromeHeight);
+    ro.observe(stickyEl);
+  }
+  document.fonts?.ready?.then(syncStickyChromeHeight);
+  window.addEventListener("load", syncStickyChromeHeight);
+
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && app.qq.open) {
@@ -1651,6 +1659,7 @@ function setupPwa() {
     e.preventDefault();
     app.deferredInstallPrompt = e;
     installBtn?.classList.remove("hidden");
+    requestAnimationFrame(syncStickyChromeHeight);
   });
 
   installBtn?.addEventListener("click", async () => {
@@ -1659,6 +1668,7 @@ function setupPwa() {
     await app.deferredInstallPrompt.userChoice;
     app.deferredInstallPrompt = null;
     installBtn.classList.add("hidden");
+    requestAnimationFrame(syncStickyChromeHeight);
   });
 }
 
