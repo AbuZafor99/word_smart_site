@@ -1660,44 +1660,35 @@ function setupPwa() {
   }
 
   const installBtn = document.getElementById("install-pwa-btn");
+  const installBanner = document.getElementById("pwa-install-banner");
+  const bannerInstallBtn = document.getElementById("pwa-banner-install-btn");
+  const bannerDismissBtn = document.getElementById("pwa-banner-dismiss-btn");
+  const bannerSub = document.getElementById("pwa-banner-sub");
   const installModal = document.getElementById("install-guide-modal");
   const installClose = document.getElementById("install-guide-close");
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone =
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
   if (!isStandalone) {
     installBtn?.classList.remove("hidden");
+    if (sessionStorage.getItem("ws_install_banner_dismissed") !== "1") {
+      if (isIos && bannerSub) {
+        bannerSub.textContent = "Add to iPhone Home Screen for offline study";
+      }
+      installBanner?.classList.remove("hidden");
+    }
     requestAnimationFrame(syncStickyChromeHeight);
   }
 
   const openInstallGuide = () => {
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
     document.getElementById("install-guide-ios")?.classList.toggle("is-highlighted", isIos);
     document.getElementById("install-guide-android")?.classList.toggle("is-highlighted", !isIos);
     installModal?.classList.remove("hidden");
   };
 
-  installClose?.addEventListener("click", () => installModal?.classList.add("hidden"));
-  installModal?.addEventListener("click", (e) => {
-    if (e.target === installModal) installModal.classList.add("hidden");
-  });
-
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    app.deferredInstallPrompt = e;
-    installBtn?.classList.remove("hidden");
-    requestAnimationFrame(syncStickyChromeHeight);
-  });
-
-  window.addEventListener("appinstalled", () => {
-    app.deferredInstallPrompt = null;
-    installBtn?.classList.add("hidden");
-    installModal?.classList.add("hidden");
-    requestAnimationFrame(syncStickyChromeHeight);
-  });
-
-  installBtn?.addEventListener("click", async () => {
+  const triggerPwaInstall = async () => {
     if (app.deferredInstallPrompt) {
       app.deferredInstallPrompt.prompt();
       await app.deferredInstallPrompt.userChoice;
@@ -1705,7 +1696,38 @@ function setupPwa() {
       return;
     }
     openInstallGuide();
+  };
+
+  installClose?.addEventListener("click", () => installModal?.classList.add("hidden"));
+  installModal?.addEventListener("click", (e) => {
+    if (e.target === installModal) installModal.classList.add("hidden");
   });
+
+  bannerDismissBtn?.addEventListener("click", () => {
+    installBanner?.classList.add("hidden");
+    sessionStorage.setItem("ws_install_banner_dismissed", "1");
+  });
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    app.deferredInstallPrompt = e;
+    installBtn?.classList.remove("hidden");
+    if (sessionStorage.getItem("ws_install_banner_dismissed") !== "1") {
+      installBanner?.classList.remove("hidden");
+    }
+    requestAnimationFrame(syncStickyChromeHeight);
+  });
+
+  window.addEventListener("appinstalled", () => {
+    app.deferredInstallPrompt = null;
+    installBtn?.classList.add("hidden");
+    installBanner?.classList.add("hidden");
+    installModal?.classList.add("hidden");
+    requestAnimationFrame(syncStickyChromeHeight);
+  });
+
+  installBtn?.addEventListener("click", triggerPwaInstall);
+  bannerInstallBtn?.addEventListener("click", triggerPwaInstall);
 }
 
 function renderAll() {

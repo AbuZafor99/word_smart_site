@@ -1779,6 +1779,53 @@ html[data-theme="dark"] .pos-flag.pos-other {
   color: var(--text-muted);
 }
 
+/* Floating PWA Install Banner */
+.pwa-install-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 70;
+  max-width: 410px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.pwa-banner-icon {
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.pwa-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pwa-banner-text strong {
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.pwa-banner-text span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.pwa-banner-cta {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .app-layout {
@@ -1850,5 +1897,12 @@ html[data-theme="dark"] .pos-flag.pos-other {
   }
   .qq-item-text {
     font-size: 0.78rem;
+  }
+  .pwa-install-banner {
+    left: 10px;
+    right: 10px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    max-width: none;
+    padding: 10px 12px;
   }
 }

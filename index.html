@@ -18,7 +18,7 @@
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div class="sticky-chrome" id="sticky-chrome">
@@ -67,7 +67,7 @@
         </button>
 
         <button id="install-pwa-btn" class="btn btn-primary hidden" title="Install as mobile/desktop app">
-          📲 <span class="hide-sm">Install App</span>
+          📲 <span>Install</span>
         </button>
 
         <div class="theme-switcher" role="group" aria-label="Reading theme">
@@ -99,6 +99,16 @@
     </aside>
 
     <main class="main-content" id="main-content"></main>
+  </div>
+
+  <div id="pwa-install-banner" class="pwa-install-banner hidden" role="region" aria-label="Install Word Smart App">
+    <img src="./icons/icon-192.png" alt="" class="pwa-banner-icon" width="40" height="40" />
+    <div class="pwa-banner-text">
+      <strong>Install Word Smart App</strong>
+      <span id="pwa-banner-sub">Download to your phone for offline 15-day practice</span>
+    </div>
+    <button id="pwa-banner-install-btn" class="btn btn-primary btn-xs pwa-banner-cta" type="button">Install</button>
+    <button id="pwa-banner-dismiss-btn" class="icon-btn" type="button" aria-label="Dismiss install banner">✕</button>
   </div>
 
   <!-- Mobile Bottom App Navigation (< 768px) -->
@@ -208,6 +218,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>
